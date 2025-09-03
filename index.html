@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>250km Run Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>250km Run Tracker</h1>
+            <p>September 1 - November 26, 2025</p>
+        </header>
+
+        <main>
+            <!-- Feature 1: Weekly Run Calculator -->
+            <section class="calculator-section">
+                <h2>Weekly Run Calculator</h2>
+                <div class="input-group">
+                    <label for="runsPerWeek">Runs per week:</label>
+                    <input type="number" id="runsPerWeek" min="1" max="7" value="3">
+                    <button id="calculateBtn">Calculate</button>
+                </div>
+                <div id="calculatorResults" class="results"></div>
+            </section>
+
+            <!-- Feature 2: Progress Tracker -->
+            <section class="tracker-section">
+                <h2>Progress Tracker</h2>
+                <div class="input-group">
+                    <label for="runDate">Date:</label>
+                    <input type="date" id="runDate">
+                </div>
+                <div class="input-group">
+                    <label for="runDistance">Distance covered (km):</label>
+                    <input type="number" id="runDistance" min="0" step="0.1" placeholder="0.0">
+                    <button id="addProgressBtn">Add Progress</button>
+                </div>
+                
+                <div class="progress-summary">
+                    <div class="progress-item">
+                        <span class="label">Total Progress:</span>
+                        <span id="totalProgress">0 km</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="label">Remaining Distance:</span>
+                        <span id="remainingDistance">250 km</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="label">Days Left:</span>
+                        <span id="daysLeft">86 days</span>
+                    </div>
+                    <div class="progress-item">
+                        <span class="label">Daily Target (Remaining Days):</span>
+                        <span id="dailyTarget">2.9 km/day</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="progressPercent">0%</span>
+                </div>
+
+                <button id="resetBtn" class="reset-btn">Reset Progress</button>
+            </section>
+
+            <!-- Recovery Calculator -->
+            <section class="recovery-section">
+                <h2>Recovery Plan</h2>
+                <p class="recovery-description">Get back to your ideal 4km per run pace</p>
+                
+                <div class="input-group">
+                    <label for="recoveryRuns">Number of runs to catch up:</label>
+                    <input type="number" id="recoveryRuns" min="1" value="20">
+                    <button id="calculateRecoveryBtn">Calculate Recovery</button>
+                </div>
+                
+                <div id="recoveryResults" class="recovery-results"></div>
+            </section>
+
+            <!-- Run History -->
+            <section class="history-section">
+                <h2>Run History</h2>
+                <div id="runHistory" class="run-history"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="storage.js"></script>
+    <script src="calculator.js"></script>
+    <script src="tracker.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
